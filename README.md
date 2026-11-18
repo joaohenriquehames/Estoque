@@ -21,6 +21,11 @@ Este projeto controla o estoque de produtos de um almoxarifado, registrando entr
 - teste_controle_acesso: : realiza os testes
 - solicitacao.py : realiza a solicitaçao 
 - teste_solicitacao.py : você copia daqui e roda
+- api/: autenticação e tratamento de erros.
+- usuarios/: usuários, papéis e permissões.
+- produtos/: produtos e controle de estoque.
+- solicitacoes/: controle de solicitações.
+- testes/: testes automatizados da API.
 
 ## Pastas
 
@@ -35,3 +40,4 @@ python -m testes.teste_teste_controle_acesso
 python -m testes.teste_produto
 python -m testes.teste_usuario
 python -m testes.teste_solicitacao
+python -m testes.teste_api
