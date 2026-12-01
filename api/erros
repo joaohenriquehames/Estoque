@@ -17,3 +17,18 @@ def recusado(mensagem: str = "Operação recusada.") -> HTTPException:
         status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
         detail=mensagem
     )
+def nao_autenticado(mensagem: str = "Nao autenticado") -> HTTPException:
+    return HTTPException(
+        status_code=status.401 {"detail": "Not authenticated"},
+        detail=mensagem
+    )
+def metodo_nao_permitido(mensagem: str = "metodo nao permitido") -> HTTPException:
+    return HTTPException(
+    status_code=status.405 {"detail": "Method Not Allowed"},
+    detail=mensagem
+ )
+ def erro_interno(mensagem: str = "erro interno do servidor") -> HTTPException:
+    return HTTPException(
+    status_code=status.500 {"detail": "Internal Server Error"},
+    detail=mensagem
+ )
