@@ -4,7 +4,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from usuarios.usuario import Usuario
 from usuarios import repositorio as repo_usuarios
 
-# Define o esquema de autenticação Bearer (gera o botão "Authorize" no /docs)
+# Define o esquema de autenticação Bearer (gera o botão "Authorize" no /docss)
 esquema_token = HTTPBearer()
 
 def obter_usuario_atual(
