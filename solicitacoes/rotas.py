@@ -1,7 +1,7 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import List, Optional
-from auth.dependencias import usuario_atual
+from api.deps import UsuarioAtual
 from solicitacoes import servico
 
 router = APIRouter(prefix="/pedidos", tags=["Pedidos"])
@@ -25,12 +25,12 @@ def _tratar_erro(erro: servico.ErroNegocio):
 
 
 @router.get("")
-def listar_pedidos(quem=Depends(usuario_atual)):
+def listar_pedidos(quem: UsuarioAtual):
     return servico.listar()
 
 
 @router.get("/{numero}")
-def buscar_pedido(numero: str, quem=Depends(usuario_atual)):
+def buscar_pedido(numero: str, quem: UsuarioAtual):
     try:
         return servico.buscar(numero)
     except servico.ErroNegocio as e:
@@ -38,7 +38,7 @@ def buscar_pedido(numero: str, quem=Depends(usuario_atual)):
 
 
 @router.post("", status_code=201)
-def criar_pedido(dados: PedidoEntrada, quem=Depends(usuario_atual)):
+def criar_pedido(dados: PedidoEntrada, quem: UsuarioAtual):
     try:
         itens = [item.model_dump() for item in dados.itens]
         return servico.criar(quem, itens)
@@ -47,7 +47,7 @@ def criar_pedido(dados: PedidoEntrada, quem=Depends(usuario_atual)):
 
 
 @router.patch("/{numero}/aprovar")
-def aprovar_pedido(numero: str, quem=Depends(usuario_atual)):
+def aprovar_pedido(numero: str, quem: UsuarioAtual):
     try:
         return servico.aprovar(quem, numero)
     except servico.ErroNegocio as e:
@@ -58,7 +58,7 @@ def aprovar_pedido(numero: str, quem=Depends(usuario_atual)):
 def reprovar_pedido(
     numero: str,
     dados: Optional[MotivoEntrada] = None,
-    quem=Depends(usuario_atual),
+    quem: UsuarioAtual = None,
 ):
     try:
         motivo = dados.motivo if dados else ""
@@ -68,7 +68,7 @@ def reprovar_pedido(
 
 
 @router.patch("/{numero}/avancar")
-def avancar_pedido(numero: str, quem=Depends(usuario_atual)):
+def avancar_pedido(numero: str, quem: UsuarioAtual):
     try:
         return servico.avancar(quem, numero)
     except servico.ErroNegocio as e:
@@ -79,7 +79,7 @@ def avancar_pedido(numero: str, quem=Depends(usuario_atual)):
 def cancelar_pedido(
     numero: str,
     dados: Optional[MotivoEntrada] = None,
-    quem=Depends(usuario_atual),
+    quem: UsuarioAtual = None,
 ):
     try:
         motivo = dados.motivo if dados else ""
